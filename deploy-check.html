@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test deploy — AmiQPlace</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0a0c12; color: #e8ecff; padding: 2rem; max-width: 52rem; }
+    h1 { font-size: 1.25rem; }
+    h2 { font-size: 1rem; margin: 1.5rem 0 0.5rem; color: #9aa0b5; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .ok { color: #6ee7a0; }
+    .bad { color: #f87171; }
+    .warn { color: #fbbf24; }
+    code { font-size: 0.9em; }
+    .box { margin-top: 1rem; padding: 1rem; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); font-size: 0.9rem; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h1>Test wdrożenia — AmiQPlace</h1>
+  <p>Pliki na czerwono = brak na serwerze. API AI na dole = klucz Gemini w Cloudflare.</p>
+  <h2>Pliki statyczne</h2>
+  <ul id="list"></ul>
+  <h2>AI Import — API (Gemini firmowy)</h2>
+  <ul id="api-list"></ul>
+  <div class="box" id="hint" hidden></div>
+  <script>
+    (function () {
+      var files = [
+        "index.html",
+        "panel.html",
+        "panel.js",
+        "Login.html",
+        "auth-config.js",
+        "supabase-auth.js",
+        "auth.js",
+        "ai-import-config.js",
+        "plugins/ai-import-product/frontend/ai-import-product.js",
+        "plugins/ai-import-product/frontend/ai-import-product-features.js",
+        "plugins/ai-import-product/frontend/ai-import-product.css",
+        "functions/health.js",
+        "functions/api/import/enrich.js",
+        "functions/api/import/fetch.js",
+        "assets/amiqplace-logo.png"
+      ];
+
+      var list = document.getElementById("list");
+      files.forEach(function (path) {
+        var li = document.createElement("li");
+        li.textContent = "Sprawdzam " + path + "…";
+        list.appendChild(li);
+        fetch(path, { method: "HEAD", cache: "no-store" })
+          .then(function (res) {
+            li.innerHTML =
+              (res.ok ? '<span class="ok">OK</span> ' : '<span class="bad">BRAK ' + res.status + "</span> ") +
+              "<code>" + path + "</code>";
+          })
+          .catch(function () {
+            li.innerHTML = '<span class="bad">BŁĄD</span> <code>' + path + "</code>";
+          });
+      });
+
+      var apiList = document.getElementById("api-list");
+      var hint = document.getElementById("hint");
+
+      function addApiRow(label, promise) {
+        var li = document.createElement("li");
+        li.textContent = "Sprawdzam " + label + "…";
+        apiList.appendChild(li);
+        promise
+          .then(function (html) {
+            li.innerHTML = html;
+          })
+          .catch(function () {
+            li.innerHTML = '<span class="bad">BŁĄD</span> ' + label;
+          });
+      }
+
+      addApiRow(
+        "/health",
+        fetch("/health", { cache: "no-store" })
+          .then(function (r) {
+            return r.json().then(function (j) {
+              var gem = j && j.gemini;
+              return (
+                '<span class="' +
+                (r.ok ? "ok" : "bad") +
+                '">' +
+                (r.ok ? "OK" : "HTTP " + r.status) +
+                "</span> <code>/health</code> — Gemini: " +
+                (gem ? '<span class="ok">aktywny</span>' : '<span class="warn">brak klucza w Cloudflare</span>')
+              );
+            });
+          })
+          .catch(function () {
+            return '<span class="bad">BRAK</span> <code>/health</code>';
+          })
+      );
+
+      addApiRow(
+        "/api/import/enrich (POST test)",
+        fetch("/api/import/enrich", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            product: { title: "Test produkt", description: "Test opisu" },
+            storeName: "Test sklep"
+          })
+        })
+          .then(function (r) {
+            return r.json().then(function (j) {
+              if (j.ok && j.data) {
+                return '<span class="ok">OK</span> <code>/api/import/enrich</code> — AI działa (' + (j.data.source || "?") + ")";
+              }
+              return '<span class="warn">ODPOWIEDŹ</span> <code>/api/import/enrich</code> — ' + (j.error || "sprawdź GEMINI_API_KEY w Cloudflare");
+            });
+          })
+          .catch(function () {
+            return '<span class="bad">BRAK</span> <code>/api/import/enrich</code> — wgraj folder functions/';
+          })
+      );
+
+      setTimeout(function () {
+        hint.hidden = false;
+        hint.innerHTML =
+          "<strong>Produkcja:</strong> Cloudflare → Workers &amp; Pages → amiqplace → Settings → Environment variables → dodaj <code>GEMINI_API_KEY</code>.<br>" +
+          "<strong>Lokalnie:</strong> wklej klucz w <code>ai-import-secrets.js</code> i uruchom <code>start-ai-import.cmd</code>.";
+      }, 2500);
+    })();
+  </script>
+</body>
+</html>

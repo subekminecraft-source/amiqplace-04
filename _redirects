@@ -1,0 +1,3 @@
+# Cloudflare Pages — przekierowania (tylko auth; sklepy obsługuje functions/)
+/login     /Login.html     301
+/register  /Register.html  301

@@ -1,0 +1,119 @@
+/* AmiQPlace — pełnoekranowa podstrona wtyczki (bez zewnętrznego headera) */
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #030304;
+  color: #f8faff;
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% -15%, rgba(79, 195, 247, 0.14), transparent 55%),
+    radial-gradient(ellipse 45% 35% at 95% 15%, rgba(99, 102, 241, 0.1), transparent 50%),
+    radial-gradient(ellipse 40% 30% at 5% 80%, rgba(52, 211, 153, 0.06), transparent 50%),
+    #030304;
+}
+
+.plugin-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.plugin-mount {
+  flex: 1;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+
+.plugin-mount .aip,
+.plugin-mount .dsai {
+  min-height: calc(100vh - 1.5rem);
+  border-radius: 22px;
+}
+
+.plugin-loading,
+.plugin-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+  text-align: center;
+  gap: 0.85rem;
+  color: rgba(200, 210, 230, 0.9);
+}
+
+.plugin-loading i,
+.plugin-error i {
+  font-size: 2.2rem;
+  color: #4fc3f7;
+}
+
+.plugin-error strong {
+  font-size: 1.15rem;
+}
+
+.plugin-error-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(79, 195, 247, 0.35);
+  background: rgba(79, 195, 247, 0.1);
+  color: #f8faff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: transform 0.15s, background 0.2s;
+}
+
+.plugin-error-back:hover {
+  background: rgba(79, 195, 247, 0.18);
+  transform: translateX(-3px);
+}
+
+.plugin-toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  z-index: 9999;
+  padding: 0.85rem 1.35rem;
+  border-radius: 14px;
+  background: rgba(12, 16, 28, 0.96);
+  border: 1px solid rgba(79, 195, 247, 0.35);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+  pointer-events: none;
+  backdrop-filter: blur(12px);
+}
+
+.plugin-toast.is-visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 640px) {
+  .plugin-mount {
+    padding: 0.35rem;
+  }
+  .plugin-mount .aip,
+  .plugin-mount .dsai {
+    min-height: calc(100vh - 0.7rem);
+    border-radius: 16px;
+  }
+}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>Sklep — AmiQPlace</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+
+  <link rel="manifest" href="/site.webmanifest">
+
+  <meta name="theme-color" content="#07090e">
+
+  <meta name="description" content="Sklep online na AmiQPlace.">
+
+  <script>
+    (function () {
+      var slug = "";
+      try {
+        slug = (new URLSearchParams(location.search).get("slug") || "").toLowerCase();
+      } catch (e) {}
+      if (!slug) {
+        var pathMatch = location.pathname.match(/\/s\/([^/?#]+)/i);
+        if (pathMatch) {
+          try { slug = decodeURIComponent(pathMatch[1]); } catch (e2) { slug = pathMatch[1]; }
+          slug = String(slug).toLowerCase().replace(/\/+$/, "");
+        }
+      }
+      if (!slug) {
+        var sklepMatch = location.pathname.match(/\/sklep\/([^/?#]+)/i);
+        if (sklepMatch) {
+          try { slug = decodeURIComponent(sklepMatch[1]); } catch (e3) { slug = sklepMatch[1]; }
+          slug = String(slug).toLowerCase().replace(/\/+$/, "");
+        }
+      }
+      if (!slug) {
+        var hostMatch = location.hostname.match(/^([a-z0-9][a-z0-9-]{0,47})\.amiqplace\.(com|pl)$/i);
+        if (hostMatch && hostMatch[1] !== "www" && hostMatch[1] !== "shops") slug = hostMatch[1].toLowerCase();
+      }
+      slug = slug.replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48);
+      window.__AMIQ_SHOP_SLUG__ = slug;
+      if (slug) {
+        var meta = document.createElement("meta");
+        meta.name = "amiq-shop-slug";
+        meta.content = slug;
+        document.head.appendChild(meta);
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/AmiQPlace - Storefront.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@700,900&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@700&family=Inter:wght@700;800&family=Lora:ital,wght@0,600;0,700;1,600&family=Manrope:wght@700;800&family=Montserrat:wght@700;800&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    .hosted-shop-page { min-height: 100vh; background: #07090e; }
+
+    .hosted-shop-page__state {
+
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+
+      gap: 12px; padding: 32px 20px; text-align: center; color: #e8ecf4;
+
+    }
+
+    .hosted-shop-page__state strong { font-size: 1.25rem; }
+
+    .hosted-shop-page__state p { max-width: 460px; color: #9aa8bc; margin: 0; line-height: 1.5; }
+
+    .hosted-shop-page__spinner {
+
+      width: 36px; height: 36px; border-radius: 50%;
+
+      border: 3px solid rgba(255,255,255,.12); border-top-color: #6ee7ff;
+
+      animation: hosted-spin .8s linear infinite;
+
+    }
+
+    @keyframes hosted-spin { to { transform: rotate(360deg); } }
+
+    .hosted-shop-page__brand {
+
+      position: fixed; bottom: 16px; right: 16px; z-index: 5;
+
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px;
+
+      border-radius: 999px; background: rgba(7,9,14,.82); border: 1px solid rgba(255,255,255,.08);
+
+      color: #9aa8bc; font-size: 12px; text-decoration: none;
+
+    }
+
+    .hosted-shop-page__brand:hover { color: #fff; }
+
+  </style>
+
+</head>
+
+<body class="hosted-shop-page">
+
+  <div class="hosted-shop-page__state" data-hosted-loading>
+
+    <div class="hosted-shop-page__spinner" aria-hidden="true"></div>
+
+    <strong>Ładowanie sklepu…</strong>
+
+  </div>
+
+
+
+  <div class="hosted-shop-page__state" data-hosted-not-found hidden>
+
+    <strong>Sklep niedostępny</strong>
+
+    <p>Ten adres nie prowadzi do aktywnego sklepu. Sprawdź link lub skontaktuj się z właścicielem.</p>
+
+  </div>
+
+
+
+  <div class="hosted-shop-page__state" data-hosted-error hidden>
+
+    <strong>Nie udało się wczytać sklepu</strong>
+
+    <p data-hosted-error-text>Spróbuj odświeżyć stronę za chwilę.</p>
+
+  </div>
+
+
+
+  <div data-hosted-root hidden></div>
+
+
+
+  <a href="https://amiqplace.com" class="hosted-shop-page__brand" rel="noopener" target="_blank">
+
+    <i class="fas fa-store" aria-hidden="true"></i> Powered by AmiQPlace
+
+  </a>
+
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8"></script>
+
+  <script src="/auth-config.js"></script>
+
+  <script src="/supabase-auth.js"></script>
+
+  <script src="/hosting-config.js"></script>
+
+  <script src="/supabase-published.js"></script>
+
+  <script src="/storefront.js"></script>
+
+  <script src="/sklep.js" defer></script>
+
+</body>
+
+</html>
+
+

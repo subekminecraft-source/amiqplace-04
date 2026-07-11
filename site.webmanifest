@@ -1,0 +1,39 @@
+{
+  "name": "AmiQPlace — Panel sklepu",
+  "short_name": "AmiQPlace",
+  "description": "Panel sterowania sklepem AmiQPlace — zamówienia, produkty i podgląd w jednym miejscu.",
+  "start_url": "/panel.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
+  "lang": "pl",
+  "icons": [
+    {
+      "src": "assets/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Panel sklepu",
+      "short_name": "Panel",
+      "url": "/panel.html",
+      "icons": [{ "src": "assets/icon-512x512.png", "sizes": "512x512" }]
+    },
+    {
+      "name": "Zamówienia",
+      "short_name": "Zamówienia",
+      "url": "/panel.html#view=orders",
+      "icons": [{ "src": "assets/icon-512x512.png", "sizes": "512x512" }]
+    }
+  ]
+}

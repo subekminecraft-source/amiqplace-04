@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wtyczka — AmiQPlace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="plugin-shell.css">
+  <link rel="stylesheet" href="plugins/dropship-ai/frontend/dropship-ai.css">
+  <link rel="stylesheet" href="plugins/ai-import-product/frontend/ai-import-product.css">
+  <link rel="stylesheet" href="plugins/ai-import-product/frontend/ai-import-product-pro.css">
+  <link rel="stylesheet" href="plugins/ai-import-product/frontend/ai-import-product-theme.css">
+</head>
+<body>
+  <div class="plugin-page">
+    <main class="plugin-mount" id="plugin-mount" data-plugin-mount>
+      <div class="plugin-loading">
+        <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>
+        <strong>Ładowanie wtyczki…</strong>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    window.AmiqDropshipAiConfig = { apiBase: "http://localhost:3847" };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8"></script>
+  <script src="/auth-config.js"></script>
+  <script src="/supabase-auth.js"></script>
+  <script src="/supabase-projects.js"></script>
+  <script src="session-bridge.js"></script>
+  <script src="ai-import-config.js"></script>
+  <script src="plugin-bridge.js"></script>
+  <script src="plugins/dropship-ai/frontend/dropship-ai-features.js"></script>
+  <script src="plugins/dropship-ai/frontend/dropship-ai.js"></script>
+  <script src="plugins/ai-import-product/frontend/ai-import-product-features.js"></script>
+  <script src="plugins/ai-import-product/frontend/ai-import-product-catalog.js"></script>
+  <script src="plugins/ai-import-product/frontend/ai-import-product-pro.js"></script>
+  <script src="plugins/ai-import-product/frontend/ai-import-product.js"></script>
+  <script src="auth.js"></script>
+  <script src="plugin-shell.js"></script>
+</body>
+</html>
